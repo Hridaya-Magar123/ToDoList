@@ -1,0 +1,261 @@
+body {
+	background: #e3f2fd;
+	font-family: 'Segoe UI', Arial, sans-serif;
+	margin: 0;
+	padding: 0;
+}
+
+.App {
+	max-width: 900px;
+	margin: 40px auto;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 4px 24px rgba(33, 150, 243, 0.12);
+	padding: 32px 24px;
+}
+
+.todo-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 32px;
+}
+
+.todo-header h1 {
+	color: #1976d2;
+	font-size: 2.2rem;
+	margin: 0;
+	flex: 1;
+	text-align: center;
+}
+
+.todo-header button {
+	background: #1976d2;
+	color: #fff;
+	border: none;
+	border-radius: 6px;
+	padding: 8px 18px;
+	cursor: pointer;
+	font-weight: 500;
+	transition: background 0.2s;
+}
+.todo-header button:hover {
+	background: #1565c0;
+}
+
+.todo-wrapper {
+	width: 100%;
+}
+
+.main-panel {
+	background: #f5faff;
+	border-radius: 12px;
+	padding: 24px;
+	box-shadow: 0 2px 8px rgba(33, 150, 243, 0.08);
+}
+
+.title {
+	color: #1976d2;
+	font-size: 1.6rem;
+	margin-bottom: 18px;
+    flex: 1;
+    text-align: center;
+}
+
+.search-add {
+	display: flex;
+	gap: 12px;
+	margin-bottom: 24px;
+}
+
+.search-add input[type="text"] {
+	flex: 1;
+	padding: 8px 12px;
+	border: 1px solid #90caf9;
+	border-radius: 6px;
+	font-size: 1rem;
+	background: #e3f2fd;
+}
+
+.search-add button {
+	background: #1976d2;
+	color: #fff;
+	border: none;
+	border-radius: 6px;
+	padding: 8px 18px;
+	cursor: pointer;
+	font-weight: 500;
+	transition: background 0.2s;
+}
+.search-add button:hover {
+	background: #1565c0;
+}
+
+.task-columns {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 18px;
+}
+
+.task-card {
+	background: #e3f2fd;
+	border-radius: 10px;
+	box-shadow: 0 2px 8px rgba(33, 150, 243, 0.08);
+	padding: 18px 14px;
+	position: relative;
+	border-left: 6px solid #90caf9;
+	transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+/* Highlight important task */
+.task-card[data-priority="High"] {
+	border-left-color: #f44336;
+	background: #ffebee;
+	box-shadow: 0 2px 12px rgba(244, 67, 54, 0.10);
+}
+
+/* Highlight completed task */
+.task-card[data-completed="true"] {
+	background: #c8e6c9;
+	border-left-color: #388e3c;
+	opacity: 0.8;
+	text-decoration: line-through;
+}
+
+/* Normal task */
+.task-card[data-priority="Medium"] {
+	border-left-color: #1976d2;
+	background: #e3f2fd;
+}
+
+.task-card p {
+	margin: 8px 0;
+	font-size: 1rem;
+}
+
+.card-actions {
+	display: flex;
+	gap: 10px;
+	margin-top: 12px;
+}
+
+.card-actions button {
+	background: #1976d2;
+	color: #fff;
+	border: none;
+	border-radius: 6px;
+	padding: 6px 14px;
+	cursor: pointer;
+	font-weight: 500;
+	transition: background 0.2s;
+}
+.card-actions button:hover {
+	background: #1565c0;
+}
+.card-actions button:last-child {
+	background: #f44336;
+}
+.card-actions button:last-child:hover {
+	background: #c62828;
+}
+
+/* Add Box Modal */
+.add-box {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	background: rgba(33, 150, 243, 0.12);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 1000;
+}
+.add-box-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 12px;
+	font-size: 1.2rem;
+	color: #1976d2;
+}
+.add-box form {
+	background: #fff;
+	padding: 24px 18px;
+	border-radius: 12px;
+	box-shadow: 0 2px 12px rgba(33, 150, 243, 0.18);
+	min-width: 320px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.add-box input[type="text"],
+.add-box textarea {
+	padding: 8px 12px;
+	border: 1px solid #90caf9;
+	border-radius: 6px;
+	font-size: 1rem;
+	background: #e3f2fd;
+}
+.priority-toggle {
+	background: #f44336;
+	color: #fff;
+	border: none;
+	border-radius: 6px;
+	padding: 8px 18px;
+	cursor: pointer;
+	font-weight: 500;
+	transition: background 0.2s;
+}
+.priority-toggle:hover {
+	background: #c62828;
+}
+.submit-btn {
+	background: #1976d2;
+	color: #fff;
+	border: none;
+	border-radius: 6px;
+	padding: 8px 18px;
+	cursor: pointer;
+	font-weight: 500;
+	transition: background 0.2s;
+}
+.submit-btn:hover {
+	background: #1565c0;
+}
+
+/* Login page styles */
+.login-container {
+	max-width: 400px;
+	margin: 60px auto;
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: 0 2px 12px rgba(33, 150, 243, 0.12);
+	padding: 32px 24px;
+}
+.login-form {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+.login-form input {
+	padding: 8px 12px;
+	border: 1px solid #90caf9;
+	border-radius: 6px;
+	font-size: 1rem;
+	background: #e3f2fd;
+}
+.login-form button {
+	background: #1976d2;
+	color: #fff;
+	border: none;
+	border-radius: 6px;
+	padding: 8px 18px;
+	cursor: pointer;
+	font-weight: 500;
+	transition: background 0.2s;
+}
+.login-form button:hover {
+	background: #1565c0;
+}
